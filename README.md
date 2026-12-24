@@ -1,26 +1,43 @@
 # docsite-3fs
 
-DeepSeek 3FS vnext 源码分析文档站（Hugo + [Oink](https://github.com/pgsty/oink) 主题）。
+> 简体中文: [README-zh.md](README-zh.md)
 
-线上地址：`https://project-opic.github.io/docsite-3fs/`（GitHub Pages，push main 自动部署）
+[![GitHub Pages](https://img.shields.io/website?url=https%3A%2F%2Fproject-opic.github.io%2Fdocsite-3fs%2F&label=GitHub%20Pages)](https://project-opic.github.io/docsite-3fs/)
+[![Deploy](https://github.com/Project-Opic/docsite-3fs/actions/workflows/github-pages.yaml/badge.svg)](https://github.com/Project-Opic/docsite-3fs/actions/workflows/github-pages.yaml)
+[![Hugo](https://img.shields.io/badge/Hugo-0.172.0-FF4088?logo=hugo&logoColor=white)](https://gohugo.io/)
+[![Oink](https://img.shields.io/badge/Theme-Oink%20v1.9.1-2E7D32)](https://github.com/pgsty/oink)
 
-## 内容
+[Live Site](https://project-opic.github.io/docsite-3fs/) | [Content](#content) | [Build](#build) | [Deployment](#deployment)
 
-- `content/docs/ch01–ch16` + 附录 A：16 章专业书稿（36 条参考文献，正文上标引用全部可点击锚点）
-- `content/docs/ch17.md`：DeepWiki 交叉验证与工程增量
-- `content/docs/deepwiki/`：DeepWiki 42 页全量中文译存（人工级精翻，逐页对应 deepwiki.com/deepseek-ai/3FS）
-- 架构图以内联 SVG 渲染（与 HTML 电子书同源 `book/diagrams.py` 生成器）
+**docsite-3fs is the source-analysis documentation site of the OPIC project**: a full reverse-engineering study of DeepSeek 3FS (`deepseek-ai/3FS`, `vnext` branch @ `721c286b`) written as a 16-chapter evidence-graded book, plus a complete 42-page Chinese translation archive of DeepWiki's 3FS coverage.
 
-## 本地构建
+The book is built for AI Infra engineers, storage operators and capacity planners: every claim is traced to source code with stable IDs and a reproducible verification chain (`PASS / ERROR = 0`), covering the control plane, data plane, CR/EC state machines, BIBD data placement, physical data models and architecture trade-offs.
 
-依赖：Hugo **0.172.0**（Oink v1.9.1 兼容窗口：0.170.0 搜索索引 JSON 转义失效，0.173.0 模板错误）、Go 1.27+
+This repository contains the Hugo site source, 16 chapters + appendix A (36 references with clickable superscript citations), the DeepWiki cross-validation chapter (ch17), the 42-page translated archive, and inline SVG architecture diagrams generated from the same source as the offline e-book.
+
+## Live Site
+
+**https://project-opic.github.io/docsite-3fs/**
+
+## Content
+
+| Section | Contents |
+|---|---|
+| [`content/docs/ch01–ch16`](https://project-opic.github.io/docsite-3fs/docs/) | 16-chapter book manuscript + appendix A (36 references, all in-text superscript citations clickable) |
+| [`content/docs/ch17.md`](https://project-opic.github.io/docsite-3fs/docs/ch17/) | DeepWiki cross-validation and engineering increments (42-page index with DW citation system) |
+| [`content/docs/deepwiki/`](https://project-opic.github.io/docsite-3fs/docs/deepwiki/) | DeepWiki 3FS full 42-page Chinese translation archive (page-by-page, anchored to DeepWiki main @ `aa790ac3`) |
+
+Architecture diagrams are rendered as inline SVG (13 figures, single-source with the HTML e-book via the shared diagram generator); offline search index, dark mode and foldable sidebar are enabled.
+
+## Build
+
+Prerequisites: Hugo **0.172.0** (compatibility window of Oink v1.9.1: 0.170.0 breaks the search-index JSON, 0.173.0 raises a template error), Go 1.27+.
 
 ```bash
-hugo --cleanDestinationDir   # 产物在 public/
-hugo serve                   # 本地预览 http://127.0.0.1:1313
+hugo --cleanDestinationDir   # output in public/
+hugo serve                   # local preview at http://127.0.0.1:1313
 ```
 
-## GitHub Pages 部署
+## Deployment
 
-`.github/workflows/github-pages.yaml`：push main 自动构建发布（也支持手动 workflow_dispatch）。
-构建时以 `actions/configure-pages` 输出的项目页 URL 作为 `--baseURL`，主题模块经 `go mod download` 拉取。
+`.github/workflows/github-pages.yaml` builds and publishes on every push to `main` (also supports manual `workflow_dispatch`). The build passes `--baseURL` from `actions/configure-pages`, and the Oink theme module is fetched via `go mod download`.
