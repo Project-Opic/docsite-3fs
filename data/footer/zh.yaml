@@ -1,0 +1,15 @@
+brand:
+  name: DeepSeek 3FS vnext 源码分析
+  tagline: wjluo 的 **AI INFRA 工程实践** 分享。
+
+columns:
+  - title: 内容
+    links:
+      - { label: 3FS 源码分析, url: /docs/ }
+      - { label: 关于, url: /about/ }
+  - title: 外部资源
+    links:
+      - { label: GitHub, url: https://github.com/Project-Opic/docsite-3fs, external: true }
+      - { label: X, url: https://x.com/wjluo, external: true }
+      - { label: DeepSeek 3FS, url: https://github.com/deepseek-ai/3FS, external: true }
+      - { label: DeepWiki 3FS, url: https://deepwiki.com/deepseek-ai/3FS, external: true }

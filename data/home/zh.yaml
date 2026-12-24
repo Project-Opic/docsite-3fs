@@ -1,0 +1,39 @@
+sections: [hero, cards]
+
+hero:
+  align: center
+  eyebrow: AI INFRA 工程实践 · wjluo
+  title_lines:
+    - words: [{ text: DeepSeek 3FS vnext 源码分析 }]
+  lead: 基于 `vnext @ 721c286b` 的全量源码逆向工程，面向 AI Infra 定制开发、系统运维与技术选型架构师的实证指南。
+  note: 16 章书稿 · 13 幅矢量架构图 · 113 个生产 RPC · L0–L3 证据分级
+  note_icon: fa-solid fa-circle-check
+  actions:
+    - { label: 开始阅读, url: docs/, icon: fa-solid fa-book-open, style: primary }
+    - { label: 关于我, url: about/, style: ghost }
+
+cards:
+  eyebrow: 站点栏目
+  title: 从源码到工程落地
+  columns: 2
+  items:
+    - title: 3FS 源码分析
+      meta: 书籍 · Docs 阅读外壳
+      icon: fa-solid fa-book-open
+      desc: 16 章完整书稿，覆盖控制面、数据面、CR/EC 状态机、物理数据模型与选型权衡。
+      url: docs/
+    - title: 关于 wjluo
+      meta: 个人简介与联系
+      icon: fa-solid fa-user
+      desc: AI Infra 工程实践分享；正在进行的开源项目与协作方式。
+      url: about/
+    - title: GitHub
+      meta: 代码与项目
+      icon: fa-brands fa-github
+      desc: github.com/Project-Opic/docsite-3fs
+      url: https://github.com/Project-Opic/docsite-3fs
+    - title: X
+      meta: 工程笔记与动态
+      icon: fa-brands fa-x-twitter
+      desc: x.com/wjluo（待确认）
+      url: https://x.com/wjluo
